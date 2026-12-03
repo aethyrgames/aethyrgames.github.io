@@ -1,10 +1,12 @@
 {
-  "tag": "v0.7.0-1535",
+  "tag": "v0.7.0-1537",
   "items": [
     "**The Epic bridge checks most free-text parameters as paths.** A value holding `//` (outside a URL), `/..` or `/./` is refused unless the parameter is named `script`, `code`, `text`, `command`, `query`, `content`, `comment`, `description`, `node_comment`, `prompt` or `message`. A parameter such as `Pattern` or `FilterExpression` is refused with such a value.",
     "**`edit_state_tree` and an open StateTree editor.** With the StateTree editor open on the same tree, a rolled-back call can miss the editor's own copy. Close the tree's editor before a call you expect might fail.",
     "**`edit_material_layer_stack` doesn't compile the material.** A stack that won't compile can still return `ok`. Check the material in the editor after a change.",
     "**Perforce sources are untested against a real server.** The `{shelve}` and `{depot_path}` sources haven't been tested against a real Perforce server yet.",
-    "**Modular Rig module ops need the Blueprint form.** `edit_control_rig`'s module ops work on a Control Rig Blueprint. The 5.8 Editor Asset takes the hierarchy and graph ops."
+    "**Modular Rig module ops are untested on the Editor Asset.** `edit_control_rig`'s module ops work on a Control Rig Blueprint. They have a path for the 5.8 Editor Asset that hasn't run, since no tool or factory in 5.8 can make that form.",
+    "**Changing `pure` rebuilds calls in one Blueprint.** `add_function` with `pure` on an existing function rebuilds the calls to it in that Blueprint. Calls from other Blueprints keep their old pins until they're rebuilt there.",
+    "**Clearing breakpoints is by hand.** A Blueprint breakpoint inside a widget's paint or tick can stop the editor on every frame. Resume it in the editor or the attached debugger and disable the breakpoint there."
   ]
 }
