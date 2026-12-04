@@ -483,6 +483,18 @@
             ]
           },
           {
+            "name": "Source Control",
+            "count": 6,
+            "tools": [
+              { "name": "get_asset_history", "description": "Read an asset's revision history from the active source-control provider (Perforce, Git, Plastic, anything behind ISourceControlProvider), newest first." },
+              { "name": "list_changelist_files", "description": "List the files opened in one pending changelist of this workspace, without touching the changelist or the workspace." },
+              { "name": "list_shelved_files", "description": "List the files shelved in one pending changelist, without unshelving anything and without touching the changelist or the workspace." },
+              { "name": "load_asset_revision", "description": "Fetch a historical revision of an asset from source control and load it into a temporary, never-saved package the same way the editor's own \"Diff Against Depot\" does." },
+              { "name": "source_control_write", "description": "Check out, mark for add, revert, submit or sync assets through the editor's active source-control provider (the same ISourceControlProvider operations the Content Browser uses)." },
+              { "name": "unload_packages", "description": "Unload packages (UPackageTools::UnloadPackages / UEditorLoadingAndSavingUtils::UnloadPackages) so their files can be deleted or replaced on disk, most commonly to clean up after load_asset_revision." }
+            ]
+          },
+          {
             "name": "State Tree",
             "count": 6,
             "tools": [
@@ -517,17 +529,6 @@
             ]
           },
           {
-            "name": "Source Control",
-            "count": 5,
-            "tools": [
-              { "name": "get_asset_history", "description": "Read an asset's revision history from the active source-control provider (Perforce, Git, Plastic, anything behind ISourceControlProvider), newest first." },
-              { "name": "list_shelved_files", "description": "List the files shelved in one pending changelist, without unshelving anything and without touching the changelist or the workspace." },
-              { "name": "load_asset_revision", "description": "Fetch a historical revision of an asset from source control and load it into a temporary, never-saved package the same way the editor's own \"Diff Against Depot\" does." },
-              { "name": "source_control_write", "description": "Check out, mark for add, revert, submit or sync assets through the editor's active source-control provider (the same ISourceControlProvider operations the Content Browser uses)." },
-              { "name": "unload_packages", "description": "Unload packages (UPackageTools::UnloadPackages / UEditorLoadingAndSavingUtils::UnloadPackages) so their files can be deleted or replaced on disk, most commonly to clean up after load_asset_revision." }
-            ]
-          },
-          {
             "name": "Umg",
             "count": 5,
             "tools": [
@@ -549,21 +550,22 @@
             ]
           },
           {
+            "name": "Diff",
+            "count": 4,
+            "tools": [
+              { "name": "diff_asset", "description": "Structural diff between two assets." },
+              { "name": "diff_objects", "description": "Compare two objects property by property and list what differs, with the same path syntax read_object and set_object_property use." },
+              { "name": "prepare_merge", "description": "AI-assisted merge context." },
+              { "name": "review_changelist", "description": "Review a Perforce changelist in one read-only call." }
+            ]
+          },
+          {
             "name": "Bridge",
             "count": 3,
             "tools": [
               { "name": "epic_call_tool", "description": "Invoke one Epic MCP tool by its wire name (\"<Toolset>.<Function>\", from epic_describe_toolset)." },
               { "name": "epic_describe_toolset", "description": "Describe one Epic MCP toolset by name (from epic_list_toolsets): its version, description, and every function it exposes with that function's own JSON schema." },
               { "name": "epic_list_toolsets", "description": "List every Epic MCP toolset the live editor's ModelContextProtocol plugin currently has enabled, by name and description." }
-            ]
-          },
-          {
-            "name": "Diff",
-            "count": 3,
-            "tools": [
-              { "name": "diff_asset", "description": "Structural diff between two assets." },
-              { "name": "diff_objects", "description": "Compare two objects property by property and list what differs, with the same path syntax read_object and set_object_property use." },
-              { "name": "prepare_merge", "description": "AI-assisted merge context." }
             ]
           },
           {

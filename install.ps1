@@ -59,6 +59,17 @@
   --project are refused here. Use -Zip and -Project. Setup's flags are listed
   at https://aethyr.gg/install.md.
 
+.PARAMETER McpDir
+  Where Claude Code, Copilot CLI and VS Code Copilot get the aethyr MCP entry: a
+  folder (its .mcp.json), user (their user config) or project (the Unreal project).
+  Default is the folder this script runs from, which is where the AI session
+  started. Passed to setup as --mcp-dir, so a path with spaces works here.
+
+.PARAMETER SkillsDir
+  Where they get Aethyr's skills and agent: a folder (its .claude and
+  .github/agents), user or project. Default is the folder this script runs from.
+  Passed to setup as --skills-dir.
+
 .NOTES
   Set AETHYR_UPDATE_REPO (owner/name) to download from a different releases repo.
 #>
@@ -68,7 +79,9 @@ param(
     [string]$Release,
     [string]$Zip,
     [switch]$DryRun,
-    [string[]]$SetupArgs
+    [string[]]$SetupArgs,
+    [string]$McpDir,
+    [string]$SkillsDir
 )
 
 $ErrorActionPreference = 'Stop'
@@ -218,6 +231,10 @@ if ($DryRun -and -not ("$SetupArgs" -match '--dry-run')) { $setupCmd += '--dry-r
 if ($SetupArgs) {
     foreach ($a in $SetupArgs) { $setupCmd += @(($a -split '\s+') | Where-Object { $_ }) }
 }
+# Setup puts the MCP entry and the skills in the folder it runs from unless told otherwise. This script
+# runs it from the caller's folder, which is the AI session's, so those defaults hold.
+if ($McpDir) { $setupCmd += @('--mcp-dir', $McpDir) }
+if ($SkillsDir) { $setupCmd += @('--skills-dir', $SkillsDir) }
 
 $versionLine = ''
 try { $versionLine = (& $exe --version 2>&1 | Select-Object -First 1) } catch {}

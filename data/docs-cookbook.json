@@ -762,6 +762,13 @@
             "tools": [
               "open_asset_diff"
             ]
+          },
+          {
+            "incant": "\"Review my pending changelist 4021. Compare each Blueprint with the revision I synced, list who calls what changed, and tell me what to check.\"",
+            "description": "Reads every asset in one pending Perforce changelist, compares the revision this workspace synced with the saved file node by node, keeps reroutes and moves apart from behavior, lists the callers of each changed function and names the review checklist that fits. Every change carries a citation to quote, and nothing is written. Add shelved:true to review the shelf instead.",
+            "tools": [
+              "review_changelist"
+            ]
           }
         ]
       },
@@ -1580,6 +1587,13 @@
             "description": "Sets the editor's language and locale and the game's preview language. Needs confirm.",
             "tools": [
               "set_culture"
+            ]
+          },
+          {
+            "incant": "\"Which files are open in my changelist 4021, and which revision did I sync each one at?\"",
+            "description": "Lists the files a pending changelist opens in this workspace, with each one's depot path, asset path, action and the revision you synced, which is the base the edit started from. Nothing is synced, reverted or checked out.",
+            "tools": [
+              "list_changelist_files"
             ]
           }
         ]
